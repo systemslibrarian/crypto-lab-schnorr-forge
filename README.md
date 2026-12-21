@@ -110,3 +110,14 @@ All arithmetic runs in the browser in a few milliseconds per operation. There is
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **BIP 340 signature specification.** Pieter Wuille, Jonas Nick, Tim Ruffing. Schnorr Signatures for secp256k1. BIP 340, assigned 2020-01-19. [Official BIP 340](https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki). The byte-level signature and verification specification used by the lab.
+- **Original signature construction.** C. P. Schnorr. Efficient signature generation by smart cards. Journal of Cryptology, 1991, pp. 161-174. [doi:10.1007/BF00196725](https://doi.org/10.1007/BF00196725). The 1991 journal article in the Schnorr signature lineage; BIP 340 is a distinct later specification.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run test:maintenance && tsc --noEmit && vite build",
+    "build": "npm run reading:check && npm run test:maintenance && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -14,7 +14,9 @@
     "test:e2e": "playwright test --project=flows-chromium --project=flows-mobile",
     "test:e2e:all": "playwright test",
     "test:maintenance": "node --test tests/maintenance-controls.node.mjs",
-    "size-budget": "node scripts/size-budget.mjs"
+    "size-budget": "node scripts/size-budget.mjs",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
