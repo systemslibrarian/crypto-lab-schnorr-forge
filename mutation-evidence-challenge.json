@@ -1,0 +1,244 @@
+{
+  "recordedAt": "2026-12-22T00:48:42.503Z",
+  "testFile": "src/challenge/schnorr-recovery.test.ts",
+  "sourceSha256": "b1235d72c80fd3076d266ed0ec206161796dd3edddeb5f38705623e93513a359",
+  "baselineArtifactSha256": "f4b102129a0d8fc461c010f7269d5b1d647e389b3f43f476eaa907ca59392ce8",
+  "restoredArtifactSha256": "f4b102129a0d8fc461c010f7269d5b1d647e389b3f43f476eaa907ca59392ce8",
+  "mutations": [
+    {
+      "name": "zero counts as a private key",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "8c4bd8d9e0c2ae2c22f6da55e7a13ceaba07de2b09bed1e42438c04bc9c0c7ae",
+      "failedTest": "needs a private key in range and a match with the public key, each on its own"
+    },
+    {
+      "name": "n and above count as a private key",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "74acc221520298c68624bfe41e060af3c6c580b9b4a45e12396f53fc3e64b043",
+      "failedTest": "needs a private key in range and a match with the public key, each on its own"
+    },
+    {
+      "name": "the range is dropped from the win",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "ab81dc60edd2a3830fcea1f691b29a024b34b32475bd5d91a50c2438c2d7cb5d",
+      "failedTest": "needs a private key in range and a match with the public key, each on its own"
+    },
+    {
+      "name": "the match is dropped from the win",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "02803f2d8a09551885792a4e79595db3479f52226e8c01fe061b50b1bf0c75bc",
+      "failedTest": "needs a private key in range and a match with the public key, each on its own"
+    },
+    {
+      "name": "every answer is reported as a win",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "2fcc84ad7f965787fdf2e968bd8aace314a12786421f139905612c8bdd852a83",
+      "failedTest": "is won by the reuse algebra in fresh games, and never without the subtraction or against BIP-340 nonces"
+    },
+    {
+      "name": "the answer is compared with R instead of the public key",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "031ed2888e69711cd52cc58b6b7d3fbc0caa29c92087412087c6e4866799f6c2",
+      "failedTest": "needs a private key in range and a match with the public key, each on its own"
+    },
+    {
+      "name": "only the even-y key counts, not n minus it",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "371e4d12591e6a710cf9199b7d9b9ca9af94adcd0e4569d72438a045fe1a5ff5",
+      "failedTest": "needs a private key in range and a match with the public key, each on its own"
+    },
+    {
+      "name": "the answer is not reduced mod n before the match",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "39c39429367b05029400d9924199807421ee23748df14a4cb93220dca99f745e",
+      "failedTest": "needs a private key in range and a match with the public key, each on its own"
+    },
+    {
+      "name": "zero is multiplied by G",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "af2c759370663fd63bb7a67e4e78a89a7ed8c359544a76166f83fc5d5df0c658",
+      "failedTest": "needs a private key in range and a match with the public key, each on its own"
+    },
+    {
+      "name": "the n − x text is shown for the key itself",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "84903383ec1603814bfb35e1e43229ca4eb5c27715e82e8249e48cf766d00fa3",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "every out-of-range number is called zero",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "cdab55d4a3abe495cf0de268cd652c70cf0800366dbe02f5572af15e988ba0b9",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the hint ignores whether R repeats",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "51a76881080f32d6c2a0f6ee57f468d9e8d007a9f780e5c525737dbe790a30fb",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "R is compared as whole signatures",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "840116e807758edbc441269d1317cffa4eadb0671ba1e46f241ca8cb76145139",
+      "failedTest": "reproduces the independent fixture and the published BIP-340 rows with the lab’s own signers"
+    },
+    {
+      "name": "every game has the same key",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "900a4f81bf5f81170cd538d0d3f2106028127295a65bd26a063d2557c1c903f9",
+      "failedTest": "draws a new key and a new nonce for every game, and the BIP-340 signer never repeats R"
+    },
+    {
+      "name": "every game has the same nonce",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "ce4b8fa0169b823ff1d490f723c681051e5568923e5d934a764cfd31975d35ee",
+      "failedTest": "draws a new key and a new nonce for every game, and the BIP-340 signer never repeats R"
+    },
+    {
+      "name": "the broken signer stops reusing its nonce",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "ad1c53e92d4834283a80b66b24c8966db42f38a95941acccdbb675f91dd71e7b",
+      "failedTest": "is won by the reuse algebra in fresh games, and never without the subtraction or against BIP-340 nonces"
+    },
+    {
+      "name": "the BIP-340 signer reuses one nonce too",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "59c3880d5b04e04204dce599f71a5801f8990343da4f7d0253d6556c01c602d7",
+      "failedTest": "is won by the reuse algebra in fresh games, and never without the subtraction or against BIP-340 nonces"
+    },
+    {
+      "name": "the BIP-340 signer uses random aux",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "a79d1f661859d12489da4d913155ef7d19e5ec93b35de96801c5c164159a63e5",
+      "failedTest": "reproduces the independent fixture and the published BIP-340 rows with the lab’s own signers"
+    },
+    {
+      "name": "the BIP-340 signer signs the first message twice",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "e3372290e76d60e6778a158e6fa67ed401cab418fb8a66bfbe8230e3aa84bda8",
+      "failedTest": "reproduces the independent fixture and the published BIP-340 rows with the lab’s own signers"
+    },
+    {
+      "name": "the broken signer signs the first message twice",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "abf26afe6eb7b9ff0630d5213f613a9dac312c5bb8fa22b947f9a1e8fd3ffffc",
+      "failedTest": "reproduces the independent fixture and the published BIP-340 rows with the lab’s own signers"
+    },
+    {
+      "name": "both messages are the same",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "1dbc3b0d71a4f13716124a5d89d8f035736779e34a165f31196547271d7e0654",
+      "failedTest": "pins the free info calls, the key size, the two messages and what info() discloses"
+    },
+    {
+      "name": "the game keeps the raw key instead of the even-y key",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "43c59a7f3d6941357249f5cfbb4e1d3f7310e7e8721ded4513974b057e3e4229",
+      "failedTest": "reproduces the independent fixture and the published BIP-340 rows with the lab’s own signers"
+    },
+    {
+      "name": "info() also hands out the private key",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "2cbd7a451b106adcd7f79253850fe23ab89da11e39a9f9236c8dc7ec78bf58f4",
+      "failedTest": "pins the free info calls, the key size, the two messages and what info() discloses"
+    },
+    {
+      "name": "info() hands out R as the public key",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "b14c6034ab463993bc065d86881f12005140b41dc857190c1eea40737d41b16e",
+      "failedTest": "pins the free info calls, the key size, the two messages and what info() discloses"
+    },
+    {
+      "name": "info() gives the wrong first message",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "bb613ffcc1fa37a1cedb3a6c09d18306a10cdaebb5e6bafb876b70cf2a1ddd2e",
+      "failedTest": "pins the free info calls, the key size, the two messages and what info() discloses"
+    },
+    {
+      "name": "info() gives the wrong first signature",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "bb4a04db6399a7edc714c9e81c2ff4e3b25bd72de083953aef39837c627d2652",
+      "failedTest": "pins the free info calls, the key size, the two messages and what info() discloses"
+    },
+    {
+      "name": "info() gives the wrong second message",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "299b33179a626c0abe00709aab3b2676869761525b80172511898769d0153d66",
+      "failedTest": "pins the free info calls, the key size, the two messages and what info() discloses"
+    },
+    {
+      "name": "info() gives the wrong second signature",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "cd430dac650266a174ff70e93a1b19fbd43eb43a71be6ac652c5b282f0ed259e",
+      "failedTest": "pins the free info calls, the key size, the two messages and what info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "bbe6278facec44efa19c13d2f7299827f5f70b5c905715aa621bd6f86ad0958a",
+      "failedTest": "pins the free info calls, the key size, the two messages and what info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "1c7cac11d69d6fd6a90866918329c58a850ec7f910825ab7c9f7a846d676f6c8",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "a297a1aaf2017f7a5920f60d98fd6a039959b7a5b433b807d3afcf2ef26df54d",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "the key size is not 32 bytes",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "a94cd1a20b3a8826a14e54846dd979c23a0d812af1c6bb8a5a43fbfb3df1a8f8",
+      "failedTest": "pins the free info calls, the key size, the two messages and what info() discloses"
+    },
+    {
+      "name": "a short answer is accepted",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "26855402187cfd9b7b0c245c81aa98c106ddc0ec646af30bd9655f5b9cfb4dac",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "a long answer is accepted",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "40cbf1e97810336f220aa345966c785a6a414f33b7a18cf7f6ecd39d3fb5385e",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "a number is quietly turned into bytes",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "1880db27c383ae0d1ee51d3e9c903908e8729ce0e721ae39450bd3ad9260e230",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "hexadecimal text is quietly turned into bytes",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "29c29d23cf3b34aa155ecfba18d01073dea2ae9e92ae59aa6dbd926c8227d160",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "the record names the answer as the signer’s key",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "0d3fadb45a3f94fa718688afb390db9d0bfad700aa4b24039aa7c6230816e8ba",
+      "failedTest": "records the answer, both conditions and the signer’s key after the game"
+    },
+    {
+      "name": "the record always says the key matches",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "a6397c0b7b60511b4a5efcbbf85ce3b059249b6480e4a2c5a7992ddf459cbfc7",
+      "failedTest": "records the answer, both conditions and the signer’s key after the game"
+    },
+    {
+      "name": "the record always says R repeats",
+      "file": "src/challenge/schnorr-recovery.ts",
+      "artifactSha256": "6538daf9688e2d1cbf668eb0aa30b7e4a5bc986a29a9405a5e8bb8e9bd83a6c2",
+      "failedTest": "records the answer, both conditions and the signer’s key after the game"
+    }
+  ],
+  "allKilled": true
+}

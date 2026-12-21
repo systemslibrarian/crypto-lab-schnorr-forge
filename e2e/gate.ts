@@ -278,7 +278,9 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // into a named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // Top frame only: init scripts also run in the Challenge's sandboxed Python frame, which has
+  // no storage, so reading localStorage there throws and would be reported as a page error.
+  await page.addInitScript((t) => { if (window.top === window) localStorage.setItem('theme', t); }, theme);
   /* Not page.goto: every suite in the fleet used to navigate and start
    * asserting on whatever answered, with nothing checking whose server it was.
    * See e2e/identity.ts for what that cost. */
@@ -293,7 +295,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // ── The page really rendered ────────────────────────────────────────────
   await expect(page.locator('main')).toHaveCount(1);
-  await expect(page.locator('.tab-btn')).toHaveCount(6);
+  // Six exhibits and, last, the Python Challenge.
+  await expect(page.locator('.tab-btn')).toHaveCount(7);
 
   // The shared skip link points at an id that exists. axe's skip-link rule is
   // best-practice, not WCAG-tagged, so `withTags` never runs it — a skip link
@@ -328,6 +331,9 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
     await expect(page.locator(`#panel-${id}`)).toBeHidden();
     await expect(page.locator(`#panel-${id}`)).toBeEmpty();
   }
+  // The Challenge tab holds only its mount point until the tab is first opened.
+  await expect(page.locator('#panel-challenge')).toBeHidden();
+  await expect(page.locator('#challenge')).toBeEmpty();
 
   // ── Every shipped control default ───────────────────────────────────────
   // A SHAPE, not a sentence: a 64-hex key is structural, the message a product
@@ -980,4 +986,24 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   await page.getByRole('tab', { name: /Linearity/ }).focus();
   await scanAt('the active tab focused');
+
+  // ── The Challenge, the last tab ─────────────────────────────────────────
+  // Its panel arrives in its own chunk the first time the tab opens. It is scanned before Python
+  // has loaded, then with every folded part opened through its summary and a finished batch, and
+  // once more after a run that stopped on an error. Neither program prints anything, so the
+  // output box stays hidden.
+  await openTab(page, /^Challenge$/, '#panel-challenge');
+  await expect(page.locator('#challenge .challenge-title-row')).toBeVisible();
+  await expect(page.locator('#student-code')).toBeVisible();
+  await scanAt('Challenge: the editor and the instructions before Python has loaded');
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge: a finished batch with every disclosure open');
+  await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge: a run that stopped on an error');
 }

@@ -6,3 +6,4 @@ playwright-report
 test-results
 public/deployment.json
 chat.md
+__pycache__/

@@ -29,6 +29,9 @@ export default defineConfig({
     // Claims run in one engine: they assert what the page SAYS, which does not
     // vary by browser, unlike the flows suite below.
     { name: 'claims', testMatch: /claims\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    // The Python Challenge runs real Python in the page; like the claims, its rules and verdicts
+    // do not vary by browser, so it runs in one engine.
+    { name: 'challenge', testMatch: /challenge\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
     { name: 'flows-chromium', testMatch: /flows\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
     { name: 'flows-firefox', testMatch: /flows\.spec\.ts/, use: { ...devices['Desktop Firefox'] } },
     { name: 'flows-webkit', testMatch: /flows\.spec\.ts/, use: { ...devices['Desktop Safari'] } },

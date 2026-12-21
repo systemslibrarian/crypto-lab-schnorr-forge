@@ -421,6 +421,57 @@ body {
   #app .btn, #app .tab-btn, #app .seg-btn, #app .check-opt { min-height: 44px; }
 }
 
+/* ---------- Student Challenge (the shared panel brings its own stylesheet) ---------- */
+/* The callout is static HTML, so it is styled here, in the first-paint CSS. The id keeps these
+   rules ahead of the shared stylesheet, which arrives later with the panel. The panel itself is
+   the last tab, #panel-challenge. */
+#app > .challenge-callout {
+  margin: 0 0 1rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--accent) 8%, var(--surface));
+}
+#app > .challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. The control
+     border is --control-border lifted toward --text, so that every control edge clears 3:1 on
+     the raised decks and on the green share box as well as on the panel. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-text);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: color-mix(in srgb, var(--control-border) 80%, var(--text));
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--ok);
+  --student-ok-bg: color-mix(in oklab, var(--ok) 16%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--alarm-text);
+  --student-warning-bg: color-mix(in oklab, var(--alarm) 12%, var(--surface));
+  --student-alarm: var(--bad);
+  --student-alarm-bg: color-mix(in oklab, var(--bad) 15%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  /* The box of an exhibit's .controls card: the same border, radius and padding. */
+  box-sizing: border-box;
+  padding: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* The sticky site header must not cover the panel's title when a link opens it. A #challenge link
+   scrolls to the tab panel, and a shared-program link scrolls to #challenge inside it. */
+.challenge-shell, #challenge { scroll-margin-top: 5rem; }
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

@@ -1,0 +1,37 @@
+{
+  "source": "BIP 340, https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki: Public Key Generation, Default Signing and Verification. Rows 0, 15 and 16 of bip-0340/test-vectors.csv are copied verbatim from https://raw.githubusercontent.com/bitcoin/bips/master/bip-0340/test-vectors.csv.",
+  "computed_with": "A standalone Python script that uses only hashlib and integer arithmetic, written from the BIP 340 text. It shares no code with this lab or with this kit. Before signing anything it reproduced all 19 published rows of test-vectors.csv (every verification result, every public key and every signature). It then signed reused_nonce.message_1 and message_2 with the forced nonce below, following Default Signing with k' given instead of derived.",
+  "n": "fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
+  "reused_nonce": {
+    "secret_key": "2a8460f9679fc5e7ae9ba262ff34e2609af4688f357c137fa454e9070fd96673",
+    "nonce": "7da47dce3f39d05f150e3d31d72ffad034cf11412a25ace07e35a40f3b038a98",
+    "public_key_has_even_y": false,
+    "nonce_point_has_even_y": false,
+    "public_key": "fca93d7bdf1a1211ed36f040ae88584ba0528d958c50ca82380816a112e14307",
+    "message_1": "50617920416c69636520313020636f696e73",
+    "signature_1": "7e6c6703bdc29f0188d1478d267159a84f53d94eaf33c381ec816a83b6c99cfde2c6f6dc8368e531ff66f3121bb5b24fe9c77fb4c1a0a23cc913190618cafb50",
+    "message_2": "506179204d616c6c6f727920313030303020636f696e73",
+    "signature_2": "7e6c6703bdc29f0188d1478d267159a84f53d94eaf33c381ec816a83b6c99cfd38dcb4255365d70b36d2af4d9b9611e254dd3e5670dc7321593634d7de1c0ca5",
+    "challenge_1": "c1aa07071afff6c638323cb9e207cc5cb7b9f63aa60896488726407ae18e33b3",
+    "challenge_2": "2992559b0e97201b684175452d794041a22bcf0d56e86223e33eb7ecdc102387",
+    "recovered_key": "d57b9f0698603a1851645d9d00cb1d9e1fba745779cc8cbc1b7d7585c05cdace",
+    "control_value": "189ad13f5d421f63b21685f7edfa21be6b965f7b9bfa8051db05785b30d1cb66"
+  },
+  "bip340_rows": {
+    "secret_key": "0340034003400340034003400340034003400340034003400340034003400340",
+    "public_key": "778caa53b4393ac467774d09497a87224bf9fab6f6e68b23086497324d6fd117",
+    "aux_rand": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message_15": "",
+    "signature_15": "71535db165ecd9fbbc046e5ffaea61186bb6ad436732fccc25291a55895464cf6069ce26bf03466228f19a3a62db8a649f2d560fac652827d1af0574e427ab63",
+    "message_16": "11",
+    "signature_16": "08a20a0afef64124649232e0693c583ab1b9934ae63b4c3511f3ae1134c6a303ea3173bfea6683bd101fa5aa5dbc1996fe7cacfc5a577d33ec14564cec2bacbf",
+    "reuse_algebra_value": "07c0ea44ea1dfa1286fb574e8821ea16d5dcbc53f9e85fbeb2e69bcd0cceb8e1"
+  },
+  "row_0": {
+    "secret_key": "0000000000000000000000000000000000000000000000000000000000000003",
+    "public_key": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+    "aux_rand": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message": "0000000000000000000000000000000000000000000000000000000000000000",
+    "signature": "e907831f80848d1069a5371b402410364bdf1c5f8307b0084c55f1ce2dca821525f66a4a85ea8b71e482a74f382d2ce5ebeee8fdb2172f477df4900d310536c0"
+  }
+}
