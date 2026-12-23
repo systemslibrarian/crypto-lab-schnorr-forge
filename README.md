@@ -127,14 +127,6 @@ npm run test:e2e     # functional flows on Chromium + a mobile viewport
 npm run test:e2e:all # full matrix: Chromium, Firefox, WebKit, mobile, and the Python Challenge
 ```
 
-## Related Demos
-
-- [crypto-lab-musig-gate](https://systemslibrarian.github.io/crypto-lab-musig-gate/) — the two-round MuSig2 nonce ceremony that makes key aggregation safe.
-- [crypto-lab-frost-threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) — threshold Schnorr (FROST): t-of-n signers, one signature.
-- [crypto-lab-blind-sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/) — blind Schnorr, where the signer never sees the message.
-- [crypto-lab-ecdsa-forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/) — ECDSA over the same curve, and why its non-linear response makes all of the above hard.
-- [crypto-lab-bitcoin-script](https://systemslibrarian.github.io/crypto-lab-bitcoin-script/) — Taproot script paths and transaction construction on top of these signatures.
-
 ## Build & Verify
 
 - **86 unit tests** (Vitest, colocated `src/**/*.test.ts`), 8 of them for the Challenge, run in CI on every push and before every merge.
@@ -160,9 +152,27 @@ All arithmetic runs in the browser in a few milliseconds per operation. There is
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **BIP 340 signature specification.** Pieter Wuille, Jonas Nick, Tim Ruffing. Schnorr Signatures for secp256k1. BIP 340, assigned 2020-01-19. [Official BIP 340](https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki). The byte-level signature and verification specification used by the lab.
 - **Original signature construction.** C. P. Schnorr. Efficient signature generation by smart cards. Journal of Cryptology, 1991, pp. 161-174. [doi:10.1007/BF00196725](https://doi.org/10.1007/BF00196725). The 1991 journal article in the Schnorr signature lineage; BIP 340 is a distinct later specification.
+- **Nonce reuse in deployed signers.** Samson Umezulike, Fabian Bäumer, Sebastian Strasda, Sebastian Schinzel, Marcus Brinkmann, Fabian Ising. Harvesting Private Keys at Internet Scale: A Ten Billion Signature Study of Weak Nonces in Digital Signatures. arXiv preprint 2612.18307, 2026. [doi:10.48550/arXiv.2612.18307](https://doi.org/10.48550/arXiv.2612.18307). Examines over 10 billion ECDSA, Schnorr and EdDSA signatures from blockchains and network protocols and recovers 410,566 private keys from reused, shared or biased nonces, 678 of them Bitcoin Taproot keys whose wallets held 98% of the funds: the nonce failure that Exhibit 4 and the Challenge's first exercise exploit, found in deployed signers.
+- **Fault attacks on deterministic and hedged nonces.** Diego F. Aranha, Claudio Orlandi, Akira Takahashi, Greg Zaverucha. Security of Hedged Fiat-Shamir Signatures under Fault Attacks. Advances in Cryptology - EUROCRYPT 2020, 2020, pp. 644-674. [doi:10.1007/978-3-030-45721-1_23](https://doi.org/10.1007/978-3-030-45721-1_23). Explains how fault attacks recover the whole signing key from signers with deterministic nonces by provoking a nonce reuse, and proves which faults a hedged nonce (secret key, message and fresh randomness hashed together, as BIP 340 does with aux_rand) stops and which it does not: the deterministic and hedged nonce options of Exhibit 1.
+- **Attacks on two-round Schnorr multi-signatures.** Manu Drijvers, Kasra Edalatnejad, Bryan Ford, Eike Kiltz, Julian Loss, Gregory Neven, Igors Stepanovs. On the Security of Two-Round Multi-Signatures. IEEE Symposium on Security and Privacy (SP 2019), 2019, pp. 1084-1101. [doi:10.1109/SP.2019.00050](https://doi.org/10.1109/SP.2019.00050). Shows that the two-round Schnorr multi-signature schemes of the time, the 2018 two-round MuSig among them, cannot be proved secure with known techniques, and breaks all of them with practical sub-exponential attacks: the danger behind Exhibit 6's warning that adding keys and nonces naively is not a safe multi-signature.
+- **Nonce reuse in Schnorr multi-signatures.** Jonas Nick, Tim Ruffing, Yannick Seurin, Pieter Wuille. MuSig-DN: Schnorr Multi-Signatures with Verifiably Deterministic Nonces. ACM Conference on Computer and Communications Security (CCS 2020), 2020, pp. 1717-1731. [doi:10.1145/3372297.3417236](https://doi.org/10.1145/3372297.3417236). Explains why deterministic nonces, safe for a single signer, cannot simply be used in a multi-signature, where an attacker can trick an honest signer into two partial signatures with the same nonce and learn its key, and builds a MuSig variant on secp256k1 whose signers prove their nonces with a zero-knowledge proof: the key recovery of Exhibit 4 returning in the multi-signatures of Exhibit 6.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [MuSig Gate](https://systemslibrarian.github.io/crypto-lab-musig-gate/)
+- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
+- [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/)
+- [ECDSA Forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/)
+- [Bitcoin Script](https://systemslibrarian.github.io/crypto-lab-bitcoin-script/)
+
+<!-- END GENERATED RELATED DEMOS -->

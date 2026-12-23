@@ -212,14 +212,33 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction papers and implementation specifications for the components used in this lab.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>BIP 340 signature specification.</strong> Pieter Wuille, Jonas Nick, Tim Ruffing. Schnorr Signatures for secp256k1. BIP 340, assigned 2020-01-19. <a href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki" target="_blank" rel="noopener noreferrer">Official BIP 340</a>. The byte-level signature and verification specification used by the lab.</li>
       <li><strong>Original signature construction.</strong> C. P. Schnorr. Efficient signature generation by smart cards. Journal of Cryptology, 1991, pp. 161-174. <a href="https://doi.org/10.1007/BF00196725" target="_blank" rel="noopener noreferrer">doi:10.1007/BF00196725</a>. The 1991 journal article in the Schnorr signature lineage; BIP 340 is a distinct later specification.</li>
+      <li><strong>Nonce reuse in deployed signers.</strong> Samson Umezulike, Fabian Bäumer, Sebastian Strasda, Sebastian Schinzel, Marcus Brinkmann, Fabian Ising. Harvesting Private Keys at Internet Scale: A Ten Billion Signature Study of Weak Nonces in Digital Signatures. arXiv preprint 2612.18307, 2026. <a href="https://doi.org/10.48550/arXiv.2612.18307" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2612.18307</a>. Examines over 10 billion ECDSA, Schnorr and EdDSA signatures from blockchains and network protocols and recovers 410,566 private keys from reused, shared or biased nonces, 678 of them Bitcoin Taproot keys whose wallets held 98% of the funds: the nonce failure that Exhibit 4 and the Challenge&#39;s first exercise exploit, found in deployed signers.</li>
+      <li><strong>Fault attacks on deterministic and hedged nonces.</strong> Diego F. Aranha, Claudio Orlandi, Akira Takahashi, Greg Zaverucha. Security of Hedged Fiat-Shamir Signatures under Fault Attacks. Advances in Cryptology - EUROCRYPT 2020, 2020, pp. 644-674. <a href="https://doi.org/10.1007/978-3-030-45721-1_23" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-45721-1_23</a>. Explains how fault attacks recover the whole signing key from signers with deterministic nonces by provoking a nonce reuse, and proves which faults a hedged nonce (secret key, message and fresh randomness hashed together, as BIP 340 does with aux_rand) stops and which it does not: the deterministic and hedged nonce options of Exhibit 1.</li>
+      <li><strong>Attacks on two-round Schnorr multi-signatures.</strong> Manu Drijvers, Kasra Edalatnejad, Bryan Ford, Eike Kiltz, Julian Loss, Gregory Neven, Igors Stepanovs. On the Security of Two-Round Multi-Signatures. IEEE Symposium on Security and Privacy (SP 2019), 2019, pp. 1084-1101. <a href="https://doi.org/10.1109/SP.2019.00050" target="_blank" rel="noopener noreferrer">doi:10.1109/SP.2019.00050</a>. Shows that the two-round Schnorr multi-signature schemes of the time, the 2018 two-round MuSig among them, cannot be proved secure with known techniques, and breaks all of them with practical sub-exponential attacks: the danger behind Exhibit 6&#39;s warning that adding keys and nonces naively is not a safe multi-signature.</li>
+      <li><strong>Nonce reuse in Schnorr multi-signatures.</strong> Jonas Nick, Tim Ruffing, Yannick Seurin, Pieter Wuille. MuSig-DN: Schnorr Multi-Signatures with Verifiably Deterministic Nonces. ACM Conference on Computer and Communications Security (CCS 2020), 2020, pp. 1717-1731. <a href="https://doi.org/10.1145/3372297.3417236" target="_blank" rel="noopener noreferrer">doi:10.1145/3372297.3417236</a>. Explains why deterministic nonces, safe for a single signer, cannot simply be used in a multi-signature, where an attacker can trick an honest signer into two partial signatures with the same nonce and learn its key, and builds a MuSig variant on secp256k1 whose signers prove their nonces with a zero-knowledge proof: the key recovery of Exhibit 4 returning in the multi-signatures of Exhibit 6.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-musig-gate/">MuSig Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">FROST Threshold</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-blind-sign/">Blind Sign</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/">ECDSA Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-bitcoin-script/">Bitcoin Script</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
         <p class="footer-links">

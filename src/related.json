@@ -1,0 +1,22 @@
+[
+  {
+    "id": "musig-gate",
+    "title": "MuSig Gate"
+  },
+  {
+    "id": "frost-threshold",
+    "title": "FROST Threshold"
+  },
+  {
+    "id": "blind-sign",
+    "title": "Blind Sign"
+  },
+  {
+    "id": "ecdsa-forge",
+    "title": "ECDSA Forge"
+  },
+  {
+    "id": "bitcoin-script",
+    "title": "Bitcoin Script"
+  }
+]

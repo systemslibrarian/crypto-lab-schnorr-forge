@@ -17,5 +17,37 @@
     "catalogId": "CL17487",
     "checkedUtc": "2026-12-21",
     "note": "The 1991 journal article in the Schnorr signature lineage; BIP 340 is a distinct later specification."
+  },
+  {
+    "label": "Nonce reuse in deployed signers",
+    "citation": "Samson Umezulike, Fabian Bäumer, Sebastian Strasda, Sebastian Schinzel, Marcus Brinkmann, Fabian Ising. Harvesting Private Keys at Internet Scale: A Ten Billion Signature Study of Weak Nonces in Digital Signatures. arXiv preprint 2612.18307, 2026.",
+    "doi": "10.48550/arXiv.2612.18307",
+    "catalogId": "ARX-2612.18307v1",
+    "checkedUtc": "2026-12-23",
+    "note": "Examines over 10 billion ECDSA, Schnorr and EdDSA signatures from blockchains and network protocols and recovers 410,566 private keys from reused, shared or biased nonces, 678 of them Bitcoin Taproot keys whose wallets held 98% of the funds: the nonce failure that Exhibit 4 and the Challenge's first exercise exploit, found in deployed signers."
+  },
+  {
+    "label": "Fault attacks on deterministic and hedged nonces",
+    "citation": "Diego F. Aranha, Claudio Orlandi, Akira Takahashi, Greg Zaverucha. Security of Hedged Fiat-Shamir Signatures under Fault Attacks. Advances in Cryptology - EUROCRYPT 2020, 2020, pp. 644-674.",
+    "doi": "10.1007/978-3-030-45721-1_23",
+    "catalogId": "EP2019-0956",
+    "checkedUtc": "2026-12-23",
+    "note": "Explains how fault attacks recover the whole signing key from signers with deterministic nonces by provoking a nonce reuse, and proves which faults a hedged nonce (secret key, message and fresh randomness hashed together, as BIP 340 does with aux_rand) stops and which it does not: the deterministic and hedged nonce options of Exhibit 1."
+  },
+  {
+    "label": "Attacks on two-round Schnorr multi-signatures",
+    "citation": "Manu Drijvers, Kasra Edalatnejad, Bryan Ford, Eike Kiltz, Julian Loss, Gregory Neven, Igors Stepanovs. On the Security of Two-Round Multi-Signatures. IEEE Symposium on Security and Privacy (SP 2019), 2019, pp. 1084-1101.",
+    "doi": "10.1109/SP.2019.00050",
+    "catalogId": "EP2018-0417",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that the two-round Schnorr multi-signature schemes of the time, the 2018 two-round MuSig among them, cannot be proved secure with known techniques, and breaks all of them with practical sub-exponential attacks: the danger behind Exhibit 6's warning that adding keys and nonces naively is not a safe multi-signature."
+  },
+  {
+    "label": "Nonce reuse in Schnorr multi-signatures",
+    "citation": "Jonas Nick, Tim Ruffing, Yannick Seurin, Pieter Wuille. MuSig-DN: Schnorr Multi-Signatures with Verifiably Deterministic Nonces. ACM Conference on Computer and Communications Security (CCS 2020), 2020, pp. 1717-1731.",
+    "doi": "10.1145/3372297.3417236",
+    "catalogId": "EP2020-1057",
+    "checkedUtc": "2026-12-23",
+    "note": "Explains why deterministic nonces, safe for a single signer, cannot simply be used in a multi-signature, where an attacker can trick an honest signer into two partial signatures with the same nonce and learn its key, and builds a MuSig variant on secp256k1 whose signers prove their nonces with a zero-knowledge proof: the key recovery of Exhibit 4 returning in the multi-signatures of Exhibit 6."
   }
 ]

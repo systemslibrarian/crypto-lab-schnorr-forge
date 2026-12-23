@@ -19,6 +19,90 @@
       "catalogRowAtCheck": 42422,
       "citation": "C. P. Schnorr. Efficient signature generation by smart cards. Journal of Cryptology, 1991, pp. 161-174.",
       "officialMetadataSource": "https://link.springer.com/article/10.1007/BF00196725"
+    },
+    {
+      "doi": "10.48550/arXiv.2612.18307",
+      "title": "Harvesting Private Keys at Internet Scale: A Ten Billion Signature Study of Weak Nonces in Digital Signatures",
+      "authors": [
+        "Samson Umezulike",
+        "Fabian Bäumer",
+        "Sebastian Strasda",
+        "Sebastian Schinzel",
+        "Marcus Brinkmann",
+        "Fabian Ising"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "publisher": "arXiv",
+      "publicationType": "preprint",
+      "preprintNote": "arXiv preprint posted 2026-12-11; no published version was found in OpenAlex at check time. The Master Catalog row carries no DOI; the arXiv DOI was confirmed with OpenAlex, and the title, year and first author match the catalog row.",
+      "officialSource": "https://doi.org/10.48550/arXiv.2612.18307",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arXiv.2612.18307",
+      "catalogId": "ARX-2612.18307v1",
+      "citation": "Samson Umezulike, Fabian Bäumer, Sebastian Strasda, Sebastian Schinzel, Marcus Brinkmann, Fabian Ising. Harvesting Private Keys at Internet Scale: A Ten Billion Signature Study of Weak Nonces in Digital Signatures. arXiv preprint 2612.18307, 2026.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-030-45721-1_23",
+      "title": "Security of Hedged Fiat–Shamir Signatures Under Fault Attacks",
+      "authors": [
+        "Diego F. Aranha",
+        "Claudio Orlandi",
+        "Akira Takahashi",
+        "Greg Zaverucha"
+      ],
+      "year": 2020,
+      "venue": "Advances in Cryptology – EUROCRYPT 2020",
+      "publisher": "Springer Science+Business Media",
+      "pages": "644-674",
+      "catalogYearNote": "The Master Catalog row gives 2019, the year of the ePrint version (2019/956); the EUROCRYPT 2020 chapter behind this DOI is dated 2020.",
+      "officialSource": "https://doi.org/10.1007/978-3-030-45721-1_23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-45721-1_23",
+      "catalogId": "EP2019-0956",
+      "citation": "Diego F. Aranha, Claudio Orlandi, Akira Takahashi, Greg Zaverucha. Security of Hedged Fiat-Shamir Signatures under Fault Attacks. Advances in Cryptology - EUROCRYPT 2020, 2020, pp. 644-674.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/SP.2019.00050",
+      "title": "On the Security of Two-Round Multi-Signatures",
+      "authors": [
+        "Manu Drijvers",
+        "Kasra Edalatnejad",
+        "Bryan Ford",
+        "Eike Kiltz",
+        "Julian Loss",
+        "Gregory Neven",
+        "Igors Stepanovs"
+      ],
+      "year": 2019,
+      "venue": "2019 IEEE Symposium on Security and Privacy (SP)",
+      "publisher": "IEEE Computer Society",
+      "pages": "1084-1101",
+      "catalogYearNote": "The Master Catalog row gives 2018, the year of the ePrint version (2018/417); the IEEE S&P 2019 paper behind this DOI is dated 2019.",
+      "officialSource": "https://doi.org/10.1109/SP.2019.00050",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SP.2019.00050",
+      "catalogId": "EP2018-0417",
+      "citation": "Manu Drijvers, Kasra Edalatnejad, Bryan Ford, Eike Kiltz, Julian Loss, Gregory Neven, Igors Stepanovs. On the Security of Two-Round Multi-Signatures. IEEE Symposium on Security and Privacy (SP 2019), 2019, pp. 1084-1101.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/3372297.3417236",
+      "title": "MuSig-DN: Schnorr Multi-Signatures with Verifiably Deterministic Nonces",
+      "authors": [
+        "Jonas Nick",
+        "Tim Ruffing",
+        "Yannick Seurin",
+        "Pieter Wuille"
+      ],
+      "year": 2020,
+      "venue": "Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "1717-1731",
+      "officialSource": "https://doi.org/10.1145/3372297.3417236",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3372297.3417236",
+      "catalogId": "EP2020-1057",
+      "citation": "Jonas Nick, Tim Ruffing, Yannick Seurin, Pieter Wuille. MuSig-DN: Schnorr Multi-Signatures with Verifiably Deterministic Nonces. ACM Conference on Computer and Communications Security (CCS 2020), 2020, pp. 1717-1731.",
+      "checkedUtc": "2026-12-23"
     }
   ],
   "otherReferences": [
